@@ -57,3 +57,28 @@ Error: Process completed with exit code 2.`
 Due to the fact being LayoutProps was generated inside .next/ locally, but Github Actions starts with a fresh checkout where these generated types were missing in the repository as in the .gitignore. Resolved by this `npm pkg set "scripts.typecheck=next typegen && tsc --noEmit"`
 
 **Tomorrow:** Research LLM provider pricing, build the model catalogue, implement the multi-workload editor, and extend the cost engine with optimization strategies.
+
+## Day 2 — 2026-12-21
+
+**Hours worked:** 6-7hours
+
+**Shipped today:**
+
+- Integrated a pricing catalogue containing 21 LLM models across six providers.
+- Documented pricing sources and task-specific model quality tiers.
+- Implemented workload data structures and validation.
+- Integrated the deterministic cost optimization engine with model switching, routing, prompt caching and batch processing.
+- Added hypothetical Meterline commitment discount calculations.
+- Added 12 additional automated tests for the optimization engine.
+- Integrated a multi-workload editor with browser localStorage persistence.
+- Added the cost optimization results dashboard and dedicated `/analyze` route.
+- Connected the landing page to the workload analysis page.
+- Updated the architecture documentation.
+
+**Learned:** Continued improving my understanding of Git commit organization, separating application logic from frontend components, and using automated testing to verify changes throughout development.
+
+**Stuck on:** No problem recorded as of today. Eveything went on pretty good.
+
+**AI assistance:** Used ChatGPT for researching provider pricing, generating the initial Phase 2 implementation, integration guidance and testing. A detailed review of the generated implementation is planned before final submission.
+
+**Tomorrow:** Implement AI-powered natural language workload intake, database integration, lead capture, API rate limiting and spending safeguards.
