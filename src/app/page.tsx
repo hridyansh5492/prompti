@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { calculateMonthlyCost } from "@/lib/engine/cost";
+import Link from "next/link";
 
 export default function Home() {
   const [requests, setRequests] = useState(100000);
@@ -48,10 +49,13 @@ export default function Home() {
           prompti<span className="text-emerald-600">.</span>
         </span>
 
-        <a href="#calculator"
-          className="text-sm font-medium text-emerald-700">
-          Cost calculator
-        </a>
+        <Link
+          href="/analyze"
+          className="rounded-lg bg-emerald-600 px-5 py-2.5
+          text-sm font-semibold text-white transition
+          hover:bg-emerald-700">
+            Analyze My Workloads
+        </Link>
       </nav>
 
       <section className="mx-auto max-w-4xl px-6 py-20
