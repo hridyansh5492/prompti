@@ -37,6 +37,9 @@ export async function extractWorkloads(description: string, apiKey: string) {
     },
   );
 
-  if (!response.ok) throw new Error("Gemini intake unavailable.");
+  if (!response.ok) {
+    console.error("Gemini API HTTP status:", response.status);
+    throw new Error("Gemini intake unavailable.");
+  }
   return parseGeminiResponse(await response.json());
 }

@@ -67,9 +67,16 @@ export async function POST(request: Request) {
     // model calls are made. Never use the LLM for deterministic calculations.
     const result = await extractWorkloads(input.data.description, key);
     return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    // Fail closed if the database, guard, provider, or schema fails.
-    // Do not log raw user descriptions, provider bodies, or credentials.
-    return error("AI intake couldn't complete. Please use the manual form.", 503);
+  } catch (err) {
+    //Fail closed if the database, guard, provider, or schema fails.
+    //Do not log raw user descriptions, provider bodies, or credentials.
+    console.error(
+      "AI intake failed:",
+      err instanceof Error ? err.name : "Unknown error"
+    );
+    return error(
+      "AI intake couldn't complete. Please use the manual form.",
+      503
+    );
   }
 }
