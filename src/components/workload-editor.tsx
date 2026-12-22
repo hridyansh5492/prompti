@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MODELS, PROVIDERS, PRICING_DATE, TASKS, getModel, type Task, type Provider } from "@/lib/pricing/catalog";
 import { DEFAULT_WORKLOAD, QUALITY_REQUIREMENTS, validateWorkload, type QualityRequirement, type Workload } from "@/lib/engine/workload";
 import { optimiseWorkloads } from "@/lib/engine/optimize";
+import { FIELD_LABELS, INFERRED_FIELDS, type IntakeField, type IntakeLine } from "@/lib/ai/schema";
+import AiIntake from "./ai-intake";
 
 const NUMBERS = [
   ["requestsPerMonth", "Monthly requests", 1],
@@ -14,10 +16,10 @@ const NUMBERS = [
   ["batchPercent", "Requests that can wait 24h (%)", 0.1],
 ] as const;
 type NumericField = (typeof NUMBERS)[number][0];
-type Draft = Omit<Workload, NumericField> & Record<NumericField, string>;
+type Draft = Omit<Workload, NumericField> & Record<NumericField, string> & { inferredFields?: IntakeField[] };
 
-function draftFrom(w: Workload): Draft {
-  return { ...w,
+function draftFrom(w: Workload, inferredFields?: IntakeField[]): Draft {
+  return { ...w, inferredFields,
     requestsPerMonth: String(w.requestsPerMonth), inputTokens: String(w.inputTokens),
     outputTokens: String(w.outputTokens), repeatedPrefixPercent: String(w.repeatedPrefixPercent),
     batchPercent: String(w.batchPercent)
@@ -26,11 +28,13 @@ function draftFrom(w: Workload): Draft {
 
 function parseDraft(draft: Draft): Workload {
   const number = (key: NumericField) => draft[key].trim() ? Number(draft[key]) : NaN;
-  return {
+  const workload = {
     ...draft, requestsPerMonth: number("requestsPerMonth"), inputTokens: number("inputTokens"),
     outputTokens: number("outputTokens"), repeatedPrefixPercent: number("repeatedPrefixPercent"),
     batchPercent: number("batchPercent")
   };
+  delete workload.inferredFields;
+  return workload;
 }
 
 const STORAGE_KEY = "prompti.workloads.v1";
@@ -75,7 +79,12 @@ function safeDrafts(snapshot: string): Draft[] {
     if (Array.isArray(parsed) && parsed.length >= 1 && parsed.length <= 50 &&
         parsed.every(item => item && typeof item === "object" && keys.every(key => typeof item[key] === "string")) &&
         new Set(parsed.map(item => item.id)).size === parsed.length) {
-      return parsed as Draft[];
+      return (parsed as Draft[]).map(draft => ({
+        ...draft,
+        inferredFields: Array.isArray(draft.inferredFields)
+          ? draft.inferredFields.filter(field => INFERRED_FIELDS.includes(field))
+          : undefined,
+      }));
     }
   } catch {
     // If local storage is corrupted or unavailable, use a safe example.
@@ -100,7 +109,15 @@ export default function WorkloadEditor() {
   }
 
   function update(index: number, patch: Partial<Draft>) {
-    change(drafts.map((draft, i) => i === index ? { ...draft, ...patch } : draft));
+    change(drafts.map((draft, i) => i === index ? {
+      ...draft, ...patch,
+      inferredFields: draft.inferredFields?.filter(field => !Object.hasOwn(patch, field)),
+    } : draft));
+  }
+
+  function applyIntake(lines: IntakeLine[]) {
+    change(lines.map(({ inferredFields, ...line }) =>
+      draftFrom({ ...line, id: crypto.randomUUID() }, inferredFields)));
   }
 
   function changeProvider(index: number, provider: Provider) {
@@ -135,6 +152,8 @@ export default function WorkloadEditor() {
           <p className="mt-3 text-slate-600">Add each workload, then compare eligible models and pricing strategies. Prices checked {PRICING_DATE}.</p>
         </div>
 
+        <AiIntake onApply={applyIntake} />
+
         <form onSubmit={event => { event.preventDefault(); generate(); }} noValidate>
           <div className="space-y-5">
             {drafts.map((draft, index) => {
@@ -148,6 +167,9 @@ export default function WorkloadEditor() {
                     onClick={() => change(drafts.filter((_, i) => i !== index))}
                     className="rounded-lg px-2 py-1 text-sm font-medium text-red-700 disabled:opacity-40">Remove</button>
                 </div>
+                {!!draft.inferredFields?.length && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+                  <strong>AI inferred:</strong> {draft.inferredFields.map(field => FIELD_LABELS[field]).join(", ")}. Verify these values before calculating.
+                </p>}
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <label className="text-sm font-medium">Workload name
                     <input className={control} value={draft.name} maxLength={120} onChange={e => update(index, { name: e.target.value })}/>
