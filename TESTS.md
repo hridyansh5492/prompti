@@ -7,6 +7,22 @@ Run all tests locally with `npm test`. Type checking: `npm run typecheck`. Lint:
 | src/lib/engine/cost.test.ts | Baseline input/output cost, zero requests, input-only requests, negative inputs. |
 | src/lib/engine/optimize.test.ts | Unique model IDs and all six providers; long-context price boundary; no double-counting; frontier quality restriction; zero volume; minimum cache prefix; separate commitment discount; multi-workload aggregation; invalid values and context limits; exact cache-write/batch arithmetic at published Haiku rates; savings reconciliation across all models and four task categories. |
 
+## Test Summary
+
+| Category | Tests |
+|---|---:|
+| Baseline cost engine | 4 |
+| Deterministic optimization engine | 12 |
+| AI intake and validation | 16 |
+| Reports, lead capture and email | 20 |
+| **Total** | **52** |
+
+**Last verified:** 2026-12-23
+
+All 52 automated tests passed across eight test files.
+ESLint, TypeScript validation and production build
+also passed.
+
 ## AI intake tests
 
 | File | Coverage |
