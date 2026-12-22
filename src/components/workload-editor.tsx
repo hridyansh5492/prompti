@@ -7,6 +7,7 @@ import { DEFAULT_WORKLOAD, QUALITY_REQUIREMENTS, validateWorkload, type QualityR
 import { optimiseWorkloads } from "@/lib/engine/optimize";
 import { FIELD_LABELS, INFERRED_FIELDS, type IntakeField, type IntakeLine } from "@/lib/ai/schema";
 import AiIntake from "./ai-intake";
+import ReportActions from "./report-actions";
 
 const NUMBERS = [
   ["requestsPerMonth", "Monthly requests", 1],
@@ -283,6 +284,7 @@ export default function WorkloadEditor() {
               ))}
             </div>
             <p className="mt-5 text-xs text-slate-500">Estimates use task-specific quality tiers and published API token pricing. Real-world output length, cache hits, availability and performance vary. Benchmark before migrating.</p>
+            <ReportActions workloads={report.lines.map(line => line.workload)} savings={report.monthlySavings} />
           </section>
         )}
       </div>
