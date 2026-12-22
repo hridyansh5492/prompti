@@ -3,7 +3,7 @@ import { intakeRequestSchema } from "../../../lib/ai/schema";
 import { extractWorkloads, INTAKE_RESERVATION_MICROUSD } from "../../../lib/ai/gemini";
 import { checkRateLimit, reserveAiBudget } from "../../../lib/server/guards";
 
-export const runtime = "nodejs";
+//export const runtime = "nodejs";    //Node.js is the default runtime; explicit runtime config is incompatible with Cache Components.
 export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 16_384;
