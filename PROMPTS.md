@@ -146,13 +146,38 @@ The application validates the response independently using Zod and the existing 
 - Per-IP rate limit is 3 intake requests per minute; provider fetch timeout is 18 seconds. The manual flow remains available even when the AI allowance is depleted.
 - AI intake is disabled by default and may be disabled at any time with `AI_INTAKE_ENABLED=false`.
 
-## Evaluation and prompt iteration
+## Evaluation and Prompt Iteration
 
-The initial design is a schema-constrained system prompt rather than a prompt asking for prose or JSON alone. The tests simulate malformed JSON, unknown IDs, invalid values and truncated responses. Those are automated validation tests, not evidence of live-model evaluation.
+The initial design uses a schema-constrained system prompt rather than requesting prose or unrestricted JSON. Automated tests simulate malformed JSON, unknown model IDs, invalid values and truncated responses.
 
-Try the following real prompts and record actual model output, observed issues and any resulting prompt revisions here before submission:
-1. "We run our support assistant on GPT-6.2 Sol, about 40k chats monthly, long system prompt, and a nightly job that tags 200k tickets."
-2. "We run 900 requests/day with Claude Sonnet 5.5, each with 1500 input and 250 output tokens. 20% of input repeats and nothing can wait."
-3. "We use a model not in your catalogue for classification, but token counts and volume are uncertain."
+### Live Evaluation 1 — Ambiguous Workload Volume
 
-Do not claim a live-prompt failure or revision unless it was observed.
+**Input:**
+
+> We run a support assistant on GPT-6.2 Sol with 40,000 chats per month, a long system prompt, and a nightly job that tags 200,000 tickets.
+
+**Observed result:**
+
+Gemini successfully extracted two separate workloads. However, it interpreted the nightly ticket-tagging job as processing 200,000 tickets per night, resulting in 6,000,000 estimated monthly requests.
+
+The ambiguous volume was marked as inferred.
+
+**Learning:**
+
+Natural language descriptions may introduce significant uncertainty when workload frequency and request volume are not explicitly stated. The review interface allows users to correct these assumptions before calculating costs.
+
+**Proposed prompt refinement:**
+
+Distinguish explicitly stated daily volumes from ambiguous scheduling descriptions. Avoid multiplying request volumes without sufficient evidence.
+
+### Additional Evaluation Cases
+
+The following inputs are planned for further evaluation:
+
+1. ""
+2. "We use a model not in your catalogue for classification, but token counts and volume are uncertain."
+
+### Manual Fallback Verification
+
+AI intake was disabled during local testing. The manual workload editor and deterministic optimization engine remained functional, allowing a cost report to be generated without an LLM request.
+
