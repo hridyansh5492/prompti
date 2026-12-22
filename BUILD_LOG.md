@@ -82,3 +82,29 @@ Due to the fact being LayoutProps was generated inside .next/ locally, but Githu
 **AI assistance:** Used ChatGPT for researching provider pricing, generating the initial Phase 2 implementation, integration guidance and testing. A detailed review of the generated implementation is planned before final submission.
 
 **Tomorrow:** Implement AI-powered natural language workload intake, database integration, lead capture, API rate limiting and spending safeguards.
+
+## Day 3 — 2026-12-22
+
+**Hours worked:** 5-6 hours
+
+**Shipped today:**
+
+- Established Neon PostgreSQL connectivity.
+- Implemented database schemas, per-IP rate limiting and atomic AI spending safeguards.
+- Integrated Gemini-powered natural language workload intake with structured output validation.
+- Added inferred-field indicators and manual fallback.
+- Implemented public report creation and retrieval.
+- Integrated private lead capture and transactional email delivery using Resend.
+- Expanded automated test coverage to 52 tests.
+- Verified database report and lead persistence.
+- Updated architecture and testing documentation.
+
+**Learned:** Learned how server-side LLM integration differs from deterministic calculations, how PostgreSQL can enforce atomic usage limits, and why AI-generated workload assumptions require human review.
+
+**Stuck on:** Encountered a Next.js production build failure because the explicit Node.js runtime declaration was incompatible with Cache Components. Resolved it by removing the redundant runtime declaration. Gemini also inferred an ambiguous nightly workload volume incorrectly for a monthly interpretation, demonstrating the importance of inference labels and review.
+
+A browser hydration attribute mismatch warning was observed during local testing and remains to be investigated.
+
+**AI assistance:** Used ChatGPT for implementation guidance, code generation, test development, debugging and documentation. Locally integrated and verified the generated components.
+
+**Tomorrow:** Implement rich public report previews, deploy Prompti, verify production functionality, complete the remaining assignment documentation and conduct final testing.
