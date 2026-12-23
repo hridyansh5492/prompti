@@ -148,7 +148,9 @@ The application validates the response independently using Zod and the existing 
 
 ## Evaluation and Prompt Iteration
 
-The initial design uses a schema-constrained system prompt rather than requesting prose or unrestricted JSON. Automated tests simulate malformed JSON, unknown model IDs, invalid values and truncated responses.
+The initial design uses a schema-constrained system prompt rather than requesting prose or unrestricted JSON.
+
+Automated tests simulate malformed JSON, unknown model IDs, invalid values and truncated responses. Live evaluations were performed separately to observe actual Gemini behaviour.
 
 ### Live Evaluation 1 — Ambiguous Workload Volume
 
@@ -164,20 +166,58 @@ The ambiguous volume was marked as inferred.
 
 **Learning:**
 
-Natural language descriptions may introduce significant uncertainty when workload frequency and request volume are not explicitly stated. The review interface allows users to correct these assumptions before calculating costs.
+A structurally valid response is not necessarily an accurate interpretation of the user's intentions. The review interface allows users to correct these assumptions before calculating costs.
 
-**Proposed prompt refinement:**
+### Live Evaluation 2 — Explicit Workload Description
 
-Distinguish explicitly stated daily volumes from ambiguous scheduling descriptions. Avoid multiplying request volumes without sufficient evidence.
+**Environment:** Production deployment, 2026-12-23.
 
-### Additional Evaluation Cases
+**Input:**
 
-The following inputs are planned for further evaluation:
+> We use GPT-6.2 Sol for 40,000 customer support chats per month, averaging 1,500 input tokens and 300 output tokens per request.
 
-1. ""
-2. "We use a model not in your catalogue for classification, but token counts and volume are uncertain."
+**Observed result:**
+
+| Field | Extracted value | Inferred |
+|---|---|---|
+| Workload | Customer Support Chat | No |
+| Model | GPT-6.2 Sol | No |
+| Monthly requests | 40,000 | No |
+| Input tokens | 1,500 | No |
+| Output tokens | 300 | No |
+| Task | Chat | No |
+| Quality | Good enough is fine | Yes |
+| Repeated prefix | 0% | Yes |
+| Batch eligibility | 0% | Yes |
+
+Gemini correctly extracted a single workload without inventing additional workloads.
+
+**Learning:**
+
+Explicit model names, request frequencies and token counts reduce ambiguity. Unspecified optimization-related fields remain marked as inferred and require user review.
+
+### Live Evaluation 3 — Insufficient Workload Information
+
+**Input:**
+
+> I want to build an API generator from scratch.
+
+**Observed result:**
+
+The application displayed a message indicating that AI intake could not complete and directed the user to the manual form.
+
+The exact provider-side cause was not independently confirmed.
+
+**Learning:**
+
+Not all natural-language descriptions contain enough information to establish meaningful workload estimates. The application must remain usable when extraction fails.
+
+### Proposed Prompt Refinement
+
+A future refinement would distinguish explicitly stated daily volumes from ambiguous scheduling descriptions and discourage multiplying request volumes without sufficient evidence.
+
+This is a proposed improvement rather than a verified system-prompt revision.
 
 ### Manual Fallback Verification
 
 AI intake was disabled during local testing. The manual workload editor and deterministic optimization engine remained functional, allowing a cost report to be generated without an LLM request.
-

@@ -92,10 +92,56 @@ Lead persistence was verified manually using Neon PostgreSQL.
 
 The current implementation uses Resend's test sender, which restricts email delivery to the email address registered with the Resend account. A verified sending domain is required to enable delivery to arbitrary visitors.
 
-Successful transactional email delivery was verified
-manually using the registered Resend account email
-address. The email contained a link to the saved
-Prompti report.
+Successful transactional email delivery was verified manually using the registered Resend account email address. The email contained a link to the saved Prompti report.
+
+## Production Integration Testing
+
+Production functionality was manually checked following deployment to Vercel on 2026-12-23.
+
+| Functionality | Result |
+|---|---|
+| Public landing page | Passed |
+| Manual workload analysis | Passed |
+| Live Gemini extraction | Passed |
+| Inferred-field identification | Passed |
+| Report generation and saving | Passed |
+| Private lead capture | Passed |
+| Email allowance enforcement | Passed |
+
+During production testing, the email delivery allowance was exhausted. The application retained the saved report and contact information and provided the public report link instead of attempting additional email delivery.
+
+General visitor email delivery remains limited by Resend's test sender configuration.
+
+## Lighthouse Mobile Audits
+
+**Audit date:** 2026-12-23
+
+**Lighthouse version:** 13.6.0
+
+The following audits were performed against the original production domain, prompti-opal.vercel.app, before the domain was renamed to useprompti.vercel.app.
+
+### Final Results
+
+| Page | Performance | Accessibility | Best Practices | SEO |
+|---|---:|---:|---:|---:|
+| Landing page | 95 | 100 | 100 | 100 |
+| Analyze page | 89 | 100 | 100 | 100 |
+| Assignment minimum | 85 | 90 | 90 | — |
+
+Both pages exceeded all required Lighthouse mobile benchmarks.
+
+### Accessibility Improvement
+
+The initial landing-page accessibility score was 95. Lighthouse identified insufficient color contrast on the Analyze My Workloads navigation button.
+
+The background was changed from emerald-600 to emerald-700, improving text contrast. The subsequent audit achieved an accessibility score of 100.
+
+### Audit Evidence
+
+- [Initial landing page audit](docs/lighthouse/landing-mobile_prompti-opal.vercel.app_2026-12-23_19-22-36.html)
+- [Updated landing page audit](docs/lighthouse/landing-mobile_prompti-opal.vercel.app_2026-12-23_19-37-51.html)
+- [Initial analyze page audit](docs/lighthouse/prompti-opal.vercel.app-analyze-mobile_2026-12-23_19-21-26.html)
+- [Updated analyze page audit](docs/lighthouse/prompti-opal.vercel.app-analyze-mobile_2026-12-23_19-35-50.html)
 
 ## Known Development Warnings
 
