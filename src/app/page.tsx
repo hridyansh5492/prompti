@@ -22,16 +22,16 @@ export default function Home() {
 
   const monthly = valid
     ? calculateMonthlyCost(
-        {
-          requestsPerMonth: requests,
-          inputTokens: input,
-          outputTokens: output
-        },
-        {
-          inputPerMillion: inputPrice,
-          outputPerMillion: outputPrice
-        }
-      )
+      {
+        requestsPerMonth: requests,
+        inputTokens: input,
+        outputTokens: output
+      },
+      {
+        inputPerMillion: inputPrice,
+        outputPerMillion: outputPrice
+      }
+    )
     : 0;
 
   const currency = (value: number) =>
@@ -51,10 +51,10 @@ export default function Home() {
 
         <Link
           href="/analyze"
-          className="rounded-lg bg-emerald-600 px-5 py-2.5
+          className="rounded-lg bg-emerald-700 px-5 py-2.5
           text-sm font-semibold text-white transition
           hover:bg-emerald-700">
-            Analyze My Workloads
+          Analyze My Workloads
         </Link>
       </nav>
 
