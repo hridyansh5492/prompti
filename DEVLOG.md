@@ -39,7 +39,7 @@ in BUILD_LOG.md.
 
 ## Current Status
 
-Production URL: https://prompti-opal.vercel.app/
+Production URL: https://useprompti.vercel.app/
 
 The latest mobile Lighthouse results are:
 
