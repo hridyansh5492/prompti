@@ -1,16 +1,69 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSavedReport } from "@/lib/server/saved-reports";
+import {
+  getSavedReport,
+  publicReportUrl,
+} from "@/lib/server/saved-reports";
 import { TASKS } from "@/lib/pricing/catalog";
 import { QUALITY_REQUIREMENTS } from "@/lib/engine/workload";
 
-export const metadata: Metadata = {
-  title: "Public cost report | Prompti",
-  description: "An unlisted snapshot of estimated LLM usage and cost savings.",
-  robots: { index: false, follow: false },
-};
+const readReport = cache(getSavedReport);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const report = await readReport(id);
+
+  if (!report) {
+    return {
+      title: "Report not found | Prompti",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const url = publicReportUrl(id);
+  const image = new URL(`/api/og/${id}`, url).toString();
+
+  const title =
+    `${money(report.annualSavings)} in potential annual savings | Prompti`;
+
+  const description =
+    "Discover estimated LLM cost savings with this Prompti report.";
+
+  return {
+    title,
+    description,
+    robots: { index: false, follow: false },
+
+    openGraph: {
+      title,
+      description,
+      url,
+      type: "website",
+      siteName: "Prompti",
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: "Prompti estimated annual LLM cost savings",
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
 
 const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
 const number = (value: number) => value.toLocaleString("en-US");
@@ -18,7 +71,7 @@ const tier = (value: number) => ["Not recommended", "Basic", "Capable", "Frontie
 
 async function ReportContent({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const report = await getSavedReport(id);
+  const report = await readReport(id);
   if (!report) notFound();
 
   return (
