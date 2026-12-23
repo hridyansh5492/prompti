@@ -108,3 +108,35 @@ A browser hydration attribute mismatch warning was observed during local testing
 **AI assistance:** Used ChatGPT for implementation guidance, code generation, test development, debugging and documentation. Locally integrated and verified the generated components.
 
 **Tomorrow:** Implement rich public report previews, deploy Prompti, verify production functionality, complete the remaining assignment documentation and conduct final testing.
+
+## Day 5 — 2026-12-23
+
+**Hours worked:** 6-7 hours
+
+**Shipped today:**
+
+- Implemented dynamic Open Graph images for saved reports.
+- Added Open Graph metadata and Twitter/X large-image cards.
+- Successfully deployed Prompti to Vercel.
+- Configured production environment variables.
+- Verified manual workload analysis, Gemini intake,
+  public report generation and lead capture in production.
+- Observed email quota enforcement during production testing.
+- Changed the production domain to useprompti.vercel.app
+  while retaining a redirect from the original domain.
+- Performed mobile Lighthouse audits on both primary pages.
+- Resolved the landing-page color contrast issue.
+- Added Lighthouse audit reports to the repository.
+- Completed development, retrospective, landing copy,
+  metrics, go-to-market and unit economics documentation.
+- Started customer research outreach through LinkedIn.
+
+**Learned:** Learned how Next.js full-stack deployments work on Vercel, how dynamic social sharing previews are generated, and how Lighthouse helps identify accessibility and performance issues.
+
+**Stuck on:** The preferred Vercel subdomain was already assigned to another team, so I selected useprompti.vercel.app. The initial landing-page accessibility score was 95 due to insufficient button color contrast. After changing the background color, accessibility reached 100.
+
+Email delivery is still limited by Resend's test sender. Customer interview outreach has not yet produced responses.
+
+**AI assistance:** Used ChatGPT for deployment guidance, Lighthouse report analysis, documentation assistance and troubleshooting.
+
+**Tomorrow:** Complete customer interviews where possible, finalize README and demonstration video, review the implementation, verify GitHub Actions and submit the assignment before the deadline.
