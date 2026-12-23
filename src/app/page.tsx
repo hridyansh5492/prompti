@@ -148,9 +148,9 @@ export default function Home() {
             </p>
 
             <p className="mt-6 text-sm text-slate-500">
-              Initial calculator with illustrative token
-              prices. Model-specific recommendations
-              will be added next.
+              Quick cost estimate using editable token 
+              prices. Analyse your workloads for 
+              model-specific optimization recommendations.
             </p>
           </div>
 
