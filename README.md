@@ -255,6 +255,7 @@ in [TESTS.md](TESTS.md).
 | [PROMPTS.md](PROMPTS.md) | AI intake prompt, schema and evaluation |
 | [GTM.md](GTM.md) | Go-to-market strategy |
 | [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md) | Illustrative business economics |
+| [CUSTOMER_CONVERSATIONS.md](CUSTOMER_CONVERSATIONS.md) | Customer research status and outreach |
 | [LANDING_COPY.md](LANDING_COPY.md) | Product messaging and FAQs |
 | [METRICS.md](METRICS.md) | Proposed product success metrics |
 

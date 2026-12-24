@@ -21,8 +21,8 @@ The intended discussion duration was 10–15 minutes,
 with text-based conversations offered as an alternative
 to voice calls.
 
-Neither platform resulted in a confirmed customer
-interview before the submission deadline.
+As of 24 December 2026, neither platform had resulted
+in a confirmed customer interview.
 
 ## Research Status
 

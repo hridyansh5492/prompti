@@ -1,4 +1,18 @@
-## Day 1 — 2026-12-20
+## Day 1 — 2026-12-19
+
+**Hours worked:** 0
+
+**Shipped today:** No development work was completed.
+
+**Learned:** No new development-related learning recorded.
+
+**Stuck on:** Took a day off before beginning the implementation.
+
+**Tomorrow:** Set up the development environment, initialize
+the Next.js project, create the Git repository and begin
+implementing Prompti.
+
+## Day 2 — 2026-12-20
 **Hours worked:** 2-2.5 hours
 
 **Shipped today:** 
@@ -58,7 +72,7 @@ Due to the fact being LayoutProps was generated inside .next/ locally, but Githu
 
 **Tomorrow:** Research LLM provider pricing, build the model catalogue, implement the multi-workload editor, and extend the cost engine with optimization strategies.
 
-## Day 2 — 2026-12-21
+## Day 3 — 2026-12-21
 
 **Hours worked:** 6-7hours
 
@@ -83,7 +97,7 @@ Due to the fact being LayoutProps was generated inside .next/ locally, but Githu
 
 **Tomorrow:** Implement AI-powered natural language workload intake, database integration, lead capture, API rate limiting and spending safeguards.
 
-## Day 3 — 2026-12-22
+## Day 4 — 2026-12-22
 
 **Hours worked:** 5-6 hours
 
@@ -140,3 +154,21 @@ Email delivery is still limited by Resend's test sender. Customer interview outr
 **AI assistance:** Used ChatGPT for deployment guidance, Lighthouse report analysis, documentation assistance and troubleshooting.
 
 **Tomorrow:** Complete customer interviews where possible, finalize README and demonstration video, review the implementation, verify GitHub Actions and submit the assignment before the deadline.
+
+## Day 6 — 2026-12-24
+
+**Hours worked:** 6-7 hours
+
+**Shipped today:** Completed the project documentation,
+captured application screenshots, recorded and published
+the demonstration video, and completed the final README.
+
+**Learned:** Improved my understanding of project
+presentation, documentation and product validation.
+
+**Stuck on:** Despite outreach through LinkedIn and Reddit,
+I was unable to secure the three required customer
+interviews within the available time.
+
+**Tomorrow:** Continue understanding the implementation,
+collect genuine customer feedback and improve Prompti.
