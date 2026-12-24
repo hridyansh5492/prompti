@@ -159,7 +159,7 @@ export default function Home() {
 
       <footer className="border-t border-slate-200
         py-6 text-center text-sm text-slate-500">
-        Prompti · Make every token count.
+        prompti · Make every token count.
       </footer>
 
     </main>

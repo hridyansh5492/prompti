@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Prompti | Make every token count",
+  title: "prompti | Make every token count",
   description:
     "Discover potential cost savings across your LLM workloads.",
 };
